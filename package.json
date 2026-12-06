@@ -1,0 +1,10 @@
+{
+  "name": "g0347-patrol-puzzle",
+  "version": "1.0.0",
+  "description": "Infiltrate a guarded tactical facility by pushing crates, flipping door switches, and triggering distraction decoys.",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "test": "node tests/smoke-check.mjs"
+  },
+  "license": "MIT"
+}
