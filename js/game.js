@@ -552,6 +552,13 @@
       ctx.strokeStyle = '#fff';
       ctx.lineWidth = 2;
       ctx.stroke();
+
+      if (state.detection > 25) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 14px Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('!', g.x, g.y - 20);
+      }
       ctx.restore();
     });
 
