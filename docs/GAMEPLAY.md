@@ -18,3 +18,7 @@ Stay out of red guard vision cones while navigating to the green Exit Zone. Push
 | `E` | Interact with switches or decoys |
 | `Mouse Click` | Select crate or trigger nearby decoy |
 | `R` | Restart level |
+
+## Visual Indicators & Feedback
+
+Guards display a yellow `!` alert marker above their head whenever the Detection Meter rises above 25%, alongside raycasted red vision cones.
