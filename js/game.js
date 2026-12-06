@@ -732,6 +732,13 @@
     welcomeBestEl.textContent = `Best: ${window.GameHub.GameStorage.getHighScore(GAME_ID)}`;
   }
 
+  window.addEventListener('blur', () => {
+    if (state.mode === 'playing') {
+      state.mode = 'paused';
+      pauseOverlay.classList.remove('hidden');
+    }
+  });
+
   window.GameHub.initStandaloneShell({
     audio,
     onPlay: () => {
