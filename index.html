@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0347 – Patrol Puzzle | Tactical Stealth</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-stealth">
+  <div id="welcomePage" class="welcome-page">
+    <div class="stealth-bg-grid" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G0347</span>
+        <span class="welcome-pill">Genre: Stealth</span>
+        <span class="welcome-pill">Difficulty: Medium</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">THINK SMART. STAY UNDETECTED.</p>
+          <h1 class="welcome-title">PATROL PUZZLE</h1>
+          <p class="welcome-desc">
+            Infiltrate a high-security tactical facility. Manipulate environmental crates to block guard vision cones and alter patrol routes, flip switches to unlock laser security doors, and trigger noise decoys to slip past unseen.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Tactical Stealth Facility Preview">
+          <svg viewBox="0 0 360 240">
+            <rect x="20" y="20" width="320" height="200" rx="10" fill="#070b18" stroke="#475569" stroke-width="2"/>
+            <path d="M210 120 L295 65 A100 100 0 0 1 295 175 Z" fill="rgba(244,63,94,0.28)" stroke="#f43f5e" stroke-opacity="0.5"/>
+            <circle cx="210" cy="120" r="12" fill="#f43f5e" stroke="#fff" stroke-width="2"/>
+            <rect x="135" y="98" width="36" height="36" rx="4" fill="#b45309" stroke="#fcd34d" stroke-width="2"/>
+            <circle cx="72" cy="120" r="12" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+            <circle cx="308" cy="120" r="18" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Move your operative with <strong>WASD / Arrow Keys</strong> and stay outside red guard vision cones.<br/>
+            2. Push amber crates into patrol paths to block vision and force guards to reroute.<br/>
+            3. Press <strong>E</strong> near cyan switches to open doors, or trigger amber decoys to lure guards away from the green Exit!
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <ul class="controls-list">
+            <li><span>Move Operative</span><span class="key-cap">WASD / Arrows</span></li>
+            <li><span>Interact (Switch / Decoy)</span><span class="key-cap">E</span></li>
+            <li><span>Select Crate / Trigger Decoy</span><span class="key-cap">Mouse Click</span></li>
+            <li><span>Restart Level</span><span class="key-cap">R</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G0347 – Patrol Puzzle • Team T113 • <a href="https://github.com/ajayzion2007-crypto/G0347_Patrol_Puzzle" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>STEALTH BRIEFING</h2>
+        <p>Avoid red guard vision cones and reach the green Exit Zone.</p>
+        <ul class="controls-list">
+          <li><span>Movable Crates</span><span>Walk into crates to push them into patrol paths and block vision cones.</span></li>
+          <li><span>Switches &amp; Doors</span><span>Press <strong>E</strong> near cyan switches to toggle linked security doors.</span></li>
+          <li><span>Distraction Decoys</span><span>Press <strong>E</strong> or <strong>Click</strong> amber decoys to lure nearby guards!</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameShell" class="game-shell hidden">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G0347</span>
+        <div class="game-title-group">
+          <h1>PATROL PUZZLE</h1>
+          <span>Stealth • Tactical Security Facility</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart (R)</button>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Level</span>
+        <span class="hud-value" id="hudLevel">1 / 4</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Detection Meter</span>
+        <div class="detect-bar"><div id="detectFill" class="detect-fill"></div></div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Guard Alert</span>
+        <span class="hud-value" id="hudAlert">UNSEEN</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Objective</span>
+        <span class="hud-value" id="hudObjective">Reach Exit</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">01:30</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>PATROL PUZZLE</h2>
+          <p>Infiltrate the guarded facility.</p>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Begin Infiltration</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>STEALTH BRIEFING</h2>
+          <p>Avoid red guard vision cones and reach the green Exit Zone.</p>
+          <ul class="controls-list">
+            <li><span>Movable Crates</span><span>Walk into crates or press <strong>E</strong> / <strong>Click</strong> to push them into patrol paths.</span></li>
+            <li><span>Switches &amp; Doors</span><span>Press <strong>E</strong> near cyan switches to toggle linked security doors.</span></li>
+            <li><span>Distraction Decoys</span><span>Press <strong>E</strong> or <strong>Click</strong> amber decoys to lure nearby guards!</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>INFILTRATION PAUSED</h2>
+          <p>Tactical overlay active.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">SECTOR CLEARED</h2>
+          <p id="endMessage">Operative reached the extraction point unseen.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Sector</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
