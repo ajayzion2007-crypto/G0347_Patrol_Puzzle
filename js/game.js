@@ -505,11 +505,12 @@
       ctx.restore();
     });
 
-    // Movable Crates
+    // Movable Crates (highlight when operative is close enough to push)
     state.boxes.forEach(b => {
       ctx.fillStyle = '#b45309';
       ctx.fillRect(b.x, b.y, b.w, b.h);
-      ctx.strokeStyle = b.selected ? '#00f0ff' : '#fcd34d';
+      const nearBox = Math.hypot(state.player.x - (b.x + b.w / 2), state.player.y - (b.y + b.h / 2)) < 54;
+      ctx.strokeStyle = b.selected ? '#00f0ff' : nearBox ? '#34d399' : '#fcd34d';
       ctx.lineWidth = 2;
       ctx.strokeRect(b.x, b.y, b.w, b.h);
     });
