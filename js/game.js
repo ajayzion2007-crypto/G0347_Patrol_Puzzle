@@ -515,6 +515,21 @@
       ctx.strokeRect(b.x, b.y, b.w, b.h);
     });
 
+    // Guard Patrol Route Lines
+    state.guards.forEach(g => {
+      if (g.waypoints.length >= 2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(g.waypoints[0].x, g.waypoints[0].y);
+        for (let i = 1; i < g.waypoints.length; i++) ctx.lineTo(g.waypoints[i].x, g.waypoints[i].y);
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.2)';
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+    });
+
     // Guard Vision Cones (raycasted against walls, doors & pushed boxes) & Guards
     state.guards.forEach(g => {
       ctx.save();
