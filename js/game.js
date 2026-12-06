@@ -727,6 +727,11 @@
     state.mode = 'playing';
   });
 
+  const welcomeBestEl = document.getElementById('welcomeBestScore');
+  if (welcomeBestEl) {
+    welcomeBestEl.textContent = `Best: ${window.GameHub.GameStorage.getHighScore(GAME_ID)}`;
+  }
+
   window.GameHub.initStandaloneShell({
     audio,
     onPlay: () => {
