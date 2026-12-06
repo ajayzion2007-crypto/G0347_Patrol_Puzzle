@@ -609,7 +609,8 @@
   window.addEventListener('keydown', e => {
     state.keys[e.code] = true;
     if (e.repeat) return;
-    if (e.code === 'KeyE') {
+    if (e.code === 'KeyE' || e.code === 'Space') {
+      if (e.code === 'Space') e.preventDefault();
       interactNearby();
     } else if (e.code === 'KeyR' && (state.mode === 'playing' || state.mode === 'gameover')) {
       loadLevel(state.levelIdx, state.mode === 'playing');
